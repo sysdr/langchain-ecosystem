@@ -1,0 +1,34 @@
+{
+  "lesson": 1,
+  "title": "Chat Models, Messages and the Offline Test Harness",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "model: GenericFakeChatModel",
+    "[human] Hi, I'm Ada. Can you help me with my account?",
+    "[ai] Hello! I'm Fieldnote, your support assistant. What can I help you with today?"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "build_greeting returns a SystemMessage (type 'system') carrying Fieldnote's persona followed by a HumanMessage (type 'human') with the customer's name.", "test": "test_greeting_is_system_then_human"},
+    {"id": "c2", "text": "greet returns exactly one AIMessage whose type is 'ai' and whose content is the model's reply.", "test": "test_greet_returns_one_ai_message"},
+    {"id": "c3", "text": "greet uses the fake model from get_model when no model is passed.", "test": "test_greet_defaults_to_fake_model"},
+    {"id": "c4", "text": "A follow-up turn sends the whole history Fieldnote keeps: system, human, ai, human.", "test": "test_follow_up_sends_whole_history"},
+    {"id": "c5", "text": "get_model returns a GenericFakeChatModel when FIELDNOTE_MODEL is not set.", "test": "test_default_model_is_fake"},
+    {"id": "c6", "text": "A blank FIELDNOTE_MODEL value is treated as unset and keeps the fake model.", "test": "test_blank_env_var_keeps_fake"},
+    {"id": "c7", "text": "When FIELDNOTE_MODEL is set, get_model passes that exact provider:model string to init_chat_model and returns its result.", "test": "test_env_var_switches_to_init_chat_model"},
+    {"id": "c8", "text": "Replies passed to get_model come back once each, in order, one per invoke.", "test": "test_scripted_replies_come_back_in_order"},
+    {"id": "c9", "text": "GenericFakeChatModel ignores its input: different questions get the same default reply.", "test": "test_default_fake_ignores_the_prompt"},
+    {"id": "c10", "text": "invoke accepts a plain string and still returns an AIMessage.", "test": "test_invoke_accepts_plain_string"},
+    {"id": "c11", "text": "Inside a test, FIELDNOTE_MODEL is absent from the environment (a weak check: it also passes when the shell never set the variable).", "test": "test_fixture_clears_model_env_var"},
+    {"id": "c12", "text": "main.py prints the model class and a four-line transcript labelled with each message's type.", "test": "test_main_prints_transcript"}
+  ],
+  "diagrams": ["message-flow", "model-factory"]
+}

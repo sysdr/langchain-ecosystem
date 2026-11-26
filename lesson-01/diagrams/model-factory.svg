@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif">
+  <title>get_model chooses a fake or a real chat model from one environment variable</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="400" fill="#ffffff"/>
+
+  <!-- callers -->
+  <rect x="300" y="20" width="260" height="50" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="430" y="50" font-size="14" fill="#0f172a" text-anchor="middle">greet(), main.py, tests</text>
+  <line x1="430" y1="70" x2="430" y2="96" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- decision -->
+  <polygon points="430,100 600,150 430,200 260,150" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="146" font-size="14" font-weight="bold" fill="#78350f" text-anchor="middle">get_model()</text>
+  <text x="430" y="166" font-size="12" fill="#78350f" text-anchor="middle">FIELDNOTE_MODEL set?</text>
+
+  <!-- no branch -->
+  <path d="M260,150 L150,150 L150,236" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="200" y="140" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">no / blank</text>
+  <rect x="20" y="240" width="300" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="40" y="268" font-size="14" font-weight="bold" fill="#14532d">GenericFakeChatModel</text>
+  <text x="40" y="290" font-size="12" fill="#14532d">returns scripted replies in order</text>
+  <text x="40" y="308" font-size="12" fill="#14532d">ignores what you send it</text>
+  <text x="40" y="326" font-size="12" fill="#14532d">no network, no key, no cost</text>
+
+  <!-- yes branch -->
+  <path d="M600,150 L710,150 L710,236" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="655" y="140" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">yes</text>
+  <rect x="540" y="240" width="300" height="110" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="556" y="268" font-size="13" font-weight="bold" fill="#1e3a8a">init_chat_model(model_id)</text>
+  <text x="560" y="290" font-size="12" fill="#1e3a8a">e.g. anthropic:claude-sonnet-5-5</text>
+  <text x="560" y="308" font-size="12" fill="#1e3a8a">needs the provider package</text>
+  <text x="560" y="326" font-size="12" fill="#1e3a8a">and its API key in the env</text>
+
+  <!-- conftest note -->
+  <text x="170" y="378" font-size="12" fill="#475569" text-anchor="middle">tests/conftest.py deletes the variable,</text>
+  <text x="170" y="394" font-size="12" fill="#475569" text-anchor="middle">so pytest always lands here</text>
+</svg>
