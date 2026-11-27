@@ -1,0 +1,41 @@
+{
+  "lesson": 2,
+  "title": "Day 2: Prompt Templates and Runnable Composition",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "model: GenericFakeChatModel",
+    "prompt sent to the model:",
+    "[human] When does my plan renew?",
+    "answer (str): Your plan renews on the 1st of each month."
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "SUPPORT_PROMPT requires customer_name and question, lists history as optional, and types history as list[AnyMessage].", "test": "test_prompt_declares_required_and_optional_variables"},
+    {"id": "c2", "text": "On a first turn with no history, the prompt renders to a system message naming the customer followed by the question as a human message.", "test": "test_first_turn_renders_system_then_question"},
+    {"id": "c3", "text": "History messages are inserted between the system message and the new question, in the order given.", "test": "test_history_lands_between_system_and_question"},
+    {"id": "c4", "text": "The history placeholder also accepts (role, content) tuples and converts them to messages.", "test": "test_history_accepts_role_tuples"},
+    {"id": "c5", "text": "Passing a string as history raises ValueError instead of rendering a broken prompt.", "test": "test_history_must_be_a_list"},
+    {"id": "c6", "text": "Leaving out a required variable raises KeyError that names the missing variable.", "test": "test_missing_variable_raises_key_error"},
+    {"id": "c7", "text": "Curly braces inside a variable's value are inserted verbatim and are not treated as template variables.", "test": "test_values_are_not_reparsed_as_templates"},
+    {"id": "c8", "text": "build_support_chain returns a RunnableSequence whose steps are SUPPORT_PROMPT, the given model and a StrOutputParser.", "test": "test_chain_is_prompt_model_parser"},
+    {"id": "c9", "text": "The chain's input schema is the prompt's: customer_name and question are required strings and history is an optional field.", "test": "test_chain_input_schema_comes_from_the_prompt"},
+    {"id": "c10", "text": "invoking the chain returns a plain str equal to the model's reply text.", "test": "test_chain_returns_plain_string"},
+    {"id": "c11", "text": "The model receives exactly the messages the prompt renders, captured by RecordingChatModel.received.", "test": "test_model_receives_the_rendered_prompt"},
+    {"id": "c12", "text": "invoke, batch and stream send the model the same prompt for the same input.", "test": "test_invoke_batch_stream_send_the_same_prompt"},
+    {"id": "c13", "text": "batch returns one answer per input in input order; with max_concurrency 1 the inputs also reach the model in that order.", "test": "test_batch_returns_one_answer_per_input_in_order"},
+    {"id": "c14", "text": "stream yields several str chunks that join back into the full reply.", "test": "test_stream_yields_string_chunks_that_join_to_the_reply"},
+    {"id": "c15", "text": "Without a model argument, build_support_chain uses the fake model from get_model and returns DEFAULT_REPLY.", "test": "test_default_chain_uses_the_model_factory"},
+    {"id": "c16", "text": "RecordingChatModel is a GenericFakeChatModel that replies in script order and records each call's messages in order.", "test": "test_recording_model_keeps_every_call_in_order"},
+    {"id": "c17", "text": "Each RecordingChatModel has its own received list; recordings are not shared between instances.", "test": "test_recording_models_do_not_share_history"},
+    {"id": "c18", "text": "main.py prints the model class, the rendered four-message prompt and the answer, whose type is str.", "test": "test_main_prints_prompt_and_answer"}
+  ],
+  "diagrams": ["support-chain"]
+}
