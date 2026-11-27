@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif">
+  <title>Two roads to a TriageDecision: a validated tool call, or JSON text parsed with one repair retry</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+
+  <!-- tool-calling lane -->
+  <text x="30" y="50" font-size="14" font-weight="bold" fill="#0f172a">Tool calling: build_triage_chain</text>
+
+  <rect x="30" y="70" width="150" height="60" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="105" y="96" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="middle">TRIAGE_PROMPT</text>
+  <text x="105" y="114" font-size="11" fill="#0c4a6e" text-anchor="middle">system + {ticket}</text>
+
+  <line x1="180" y1="100" x2="218" y2="100" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="70" width="150" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="295" y="96" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">model.bind_tools</text>
+  <text x="295" y="114" font-size="11" fill="#14532d" text-anchor="middle">schema sent as a tool</text>
+
+  <line x1="370" y1="100" x2="408" y2="100" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="70" width="150" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="485" y="96" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">PydanticToolsParser</text>
+  <text x="485" y="114" font-size="11" fill="#78350f" text-anchor="middle">validates tool args</text>
+
+  <line x1="560" y1="100" x2="598" y2="100" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="600" y="70" width="150" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="675" y="96" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">require_decision</text>
+  <text x="675" y="114" font-size="11" fill="#78350f" text-anchor="middle">None becomes an error</text>
+
+  <text x="295" y="154" font-size="11" fill="#b91c1c" text-anchor="middle">no bind_tools on the</text>
+  <text x="295" y="170" font-size="11" fill="#b91c1c" text-anchor="middle">model: cannot build</text>
+  <text x="485" y="154" font-size="11" fill="#b91c1c" text-anchor="middle">bad args:</text>
+  <text x="485" y="170" font-size="11" fill="#b91c1c" text-anchor="middle">ValidationError</text>
+  <text x="675" y="154" font-size="11" fill="#b91c1c" text-anchor="middle">no tool call:</text>
+  <text x="675" y="170" font-size="11" fill="#b91c1c" text-anchor="middle">OutputParserException</text>
+
+  <polyline points="750,100 895,100 895,208" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- output -->
+  <rect x="800" y="210" width="190" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="895" y="236" font-size="13" font-weight="bold" fill="#4c1d95" text-anchor="middle">TriageDecision</text>
+  <text x="895" y="254" font-size="11" fill="#4c1d95" text-anchor="middle">category · urgency · summary</text>
+
+  <!-- JSON-text lane -->
+  <text x="30" y="300" font-size="14" font-weight="bold" fill="#0f172a">JSON text: build_json_triage_chain</text>
+
+  <rect x="205" y="318" width="370" height="152" rx="12" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="215" y="336" font-size="11" fill="#475569">parse_with_one_retry</text>
+
+  <rect x="30" y="345" width="150" height="60" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="105" y="371" font-size="12" font-weight="bold" fill="#0c4a6e" text-anchor="middle">JSON_TRIAGE_PROMPT</text>
+  <text x="105" y="389" font-size="11" fill="#0c4a6e" text-anchor="middle">schema in system text</text>
+
+  <line x1="180" y1="375" x2="218" y2="375" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="345" width="150" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="295" y="371" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">model</text>
+  <text x="295" y="389" font-size="11" fill="#14532d" text-anchor="middle">replies with text</text>
+
+  <line x1="370" y1="375" x2="408" y2="375" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="345" width="150" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="485" y="371" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">PydanticOutputParser</text>
+  <text x="485" y="389" font-size="11" fill="#78350f" text-anchor="middle">JSON, then the schema</text>
+
+  <polyline points="485,405 485,438 295,438 295,407" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <text x="390" y="458" font-size="11" fill="#b91c1c" text-anchor="middle">rejected: resend with bad reply + error, once</text>
+
+  <polyline points="560,375 895,375 895,272" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="390" y="494" font-size="11" fill="#b91c1c" text-anchor="middle">second rejection: OutputParserException (cause: ValidationError) reaches the caller</text>
+
+  <text x="500" y="535" font-size="12" fill="#334155" text-anchor="middle">JSON-text quirks: markdown fences are stripped, and truncated JSON is auto-closed and can pass validation.</text>
+</svg>

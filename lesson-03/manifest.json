@@ -1,0 +1,42 @@
+{
+  "lesson": 3,
+  "title": "Day 3: Structured Output with Pydantic",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "model: ToolCallingFakeModel",
+    "tool calling -> TriageDecision: category=billing urgency=high summary=Customer was charged twice for the November invoice and wants one refunded.",
+    "json text -> TriageDecision: category=outage urgency=critical summary=Dashboard returns 502 for all users.",
+    "model calls on the json path: 2"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "TriageDecision requires category, urgency and summary, and its JSON schema lists category and urgency as closed enums.", "test": "test_schema_has_closed_choices_and_three_required_fields"},
+    {"id": "c2", "text": "Constructing a TriageDecision with urgency 'urgent' raises a ValidationError that names only the urgency field.", "test": "test_decision_rejects_value_outside_the_enum"},
+    {"id": "c3", "text": "with_structured_output binds TriageDecision to the model as one tool named TriageDecision, with the class docstring as its description and the enums and field descriptions in its parameters.", "test": "test_schema_is_bound_to_the_model_as_a_tool"},
+    {"id": "c4", "text": "When the model replies with a valid TriageDecision tool call, build_triage_chain returns a TriageDecision whose fields equal the call's arguments.", "test": "test_tool_call_becomes_a_triage_decision"},
+    {"id": "c5", "text": "On the tool-calling path the model receives only the system prompt and the ticket; the schema is not in the message text.", "test": "test_triage_prompt_reaches_the_model"},
+    {"id": "c6", "text": "A tool call whose arguments break the enum raises a Pydantic ValidationError after a single model call; the tool path does not retry.", "test": "test_tool_call_outside_the_enum_raises_validation_error_without_retry"},
+    {"id": "c7", "text": "If the model replies in plain text without a tool call, with_structured_output returns None instead of raising.", "test": "test_plain_text_reply_makes_with_structured_output_return_none"},
+    {"id": "c8", "text": "build_triage_chain ends with require_decision, which turns a missing tool call into an OutputParserException.", "test": "test_triage_chain_turns_a_missing_tool_call_into_an_error"},
+    {"id": "c9", "text": "The default fake from get_model has no bind_tools, so build_triage_chain() raises NotImplementedError offline.", "test": "test_model_without_bind_tools_cannot_build_the_chain"},
+    {"id": "c10", "text": "JSON_TRIAGE_PROMPT needs only ticket; its system message carries PydanticOutputParser's format instructions, including the urgency enum.", "test": "test_json_prompt_carries_the_schema_as_format_instructions"},
+    {"id": "c11", "text": "A valid JSON reply parses into a TriageDecision with one model call.", "test": "test_valid_json_reply_parses_on_the_first_call"},
+    {"id": "c12", "text": "PydanticOutputParser accepts JSON wrapped in a markdown json fence without a retry.", "test": "test_json_inside_a_markdown_fence_is_accepted"},
+    {"id": "c13", "text": "PydanticOutputParser raises OutputParserException for a schema violation, with the Pydantic ValidationError as its __cause__.", "test": "test_parser_wraps_validation_error_in_output_parser_exception"},
+    {"id": "c14", "text": "An out-of-enum JSON reply is re-prompted once: the second call is the original prompt, the bad reply as an ai message and a human repair message naming urgency, and the corrected reply is returned.", "test": "test_out_of_enum_json_is_re_prompted_once_with_the_error"},
+    {"id": "c15", "text": "A reply that is not JSON is re-prompted once with a repair message saying it was not valid JSON.", "test": "test_malformed_json_is_re_prompted_once"},
+    {"id": "c16", "text": "If the retry also fails, OutputParserException reaches the caller after exactly two model calls.", "test": "test_second_bad_reply_raises_after_exactly_one_retry"},
+    {"id": "c17", "text": "PydanticOutputParser completes JSON cut off mid-string, so a truncated reply parses with a truncated summary and no error.", "test": "test_truncated_json_is_completed_silently"},
+    {"id": "c18", "text": "ToolCallingFakeModel is a RecordingChatModel whose bind_tools records the tool schemas, and it replays scripted tool calls and plain text in order.", "test": "test_tool_calling_fake_binds_tools_and_replays_tool_calls_or_text"},
+    {"id": "c19", "text": "main.py prints a TriageDecision from a tool call, the rejected JSON reply, the repair prompt naming urgency, the corrected TriageDecision and two model calls on the JSON path.", "test": "test_main_triages_by_tool_call_and_by_json_with_one_retry"}
+  ],
+  "diagrams": ["triage-paths"]
+}
